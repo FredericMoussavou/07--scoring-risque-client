@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "description": "Règles de scoring de risque client ASSURVIA",
+
+  "poids": {
+    "historique_sinistres": 0.35,
+    "taux_impayes": 0.25,
+    "anciennete_client": 0.20,
+    "age_conducteur": 0.10,
+    "type_contrat": 0.10
+  },
+
+  "seuils_decision": {
+    "accepte": 40,
+    "surprime": 70,
+    "refuse": 100
+  },
+
+  "surprime_taux": {
+    "40-50": 0.15,
+    "50-60": 0.25,
+    "60-70": 0.40
+  },
+
+  "scoring_age": {
+    "18-25": 85,
+    "26-35": 40,
+    "36-50": 25,
+    "51-65": 35,
+    "65+":   60
+  },
+
+  "scoring_contrat": {
+    "Auto":       70,
+    "Habitation": 40,
+    "Sante":      30,
+    "Prevoyance": 20
+  },
+
+  "types_client": ["particulier", "professionnel"],
+
+  "scoring_professionnel": {
+    "bonus_anciennete": 0.10,
+    "malus_sinistres":  0.15
+  }
+}
